@@ -27,7 +27,9 @@ jobs:
           java-version: "21"
           cache: "gradle"
 
-      - name: Run unit tests & build JAR artifacts
+      - name: Run unit tests & build JAR artifact
+        env:
+          CONFIG_GIT_TOKEN: ${{ secrets.CONFIG_GIT_TOKEN }}
         run: chmod +x gradlew && ./gradlew test bootJar --no-daemon
 
       - name: Upload JAR artifacts
