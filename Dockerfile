@@ -1,13 +1,13 @@
 # Stage 1: Build artifact
-FROM gradle:8.11-jdk21-alpine AS builder
+FROM eclipse-temurin:21-jdk-alpine AS builder
 WORKDIR /workspace
 
-COPY build.gradle settings.gradle ./
+COPY build.gradle settings.gradle gradlew ./
 COPY gradle ./gradle
-RUN gradle dependencies --no-daemon
+RUN chmod +x gradlew && ./gradlew dependencies --write-locks --no-daemon || ./gradlew bootJar -x test --no-daemon
 
 COPY src ./src
-RUN gradle bootJar -x test --no-daemon
+RUN ./gradlew bootJar -x test --no-daemon
 
 # Stage 2: Runtime image
 FROM eclipse-temurin:21-jre-alpine
