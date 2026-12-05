@@ -12,6 +12,8 @@ spring:
           default-label: main
           username: thvhdvy
           password: ${CONFIG_GIT_TOKEN}
+          search-paths:
+            - '{application}'
           clone-on-start: true
 logging:
   level:
