@@ -3,13 +3,8 @@ name: CI - Config Server
 on:
   push:
     branches: ["main"]
-    paths:
-      - "config-server/**"
-      - ".github/workflows/ci-config-server.yml"
   pull_request:
     branches: [ "main" ]
-    paths:
-      - "config-server/**"
   workflow_dispatch:
 
 jobs:
