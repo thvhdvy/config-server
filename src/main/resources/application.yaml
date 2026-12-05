@@ -13,3 +13,11 @@ spring:
           username: thvhdvy
           password: ${CONFIG_GIT_TOKEN}
           clone-on-start: true
+logging:
+  level:
+    root: INFO
+    org.springframework.cloud.config: INFO
+    org.eclipse.jgit: WARN
+
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"
