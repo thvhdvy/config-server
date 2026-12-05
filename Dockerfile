@@ -13,8 +13,6 @@ RUN gradle bootJar -x test --no-daemon
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 
-RUN mkdir -p /app/config-repo
-COPY config-repo/ ./config-repo/
 COPY --from=builder /workspace/build/libs/*.jar app.jar
 
 EXPOSE 8888
