@@ -1,11 +1,16 @@
 services:
   config-server:
     image: huuthanhmay14th/config-server:latest
-    container_name: microservice-config-server
+    container_name: config-server
+    expose:
+      - "8888"
     environment:
       - CONFIG_GIT_TOKEN=${CONFIG_GIT_TOKEN}
-    ports:
-      - "8888:8888"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8888/actuator/health | grep -q UP || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
     networks:
       - microservices-network
     restart: unless-stopped

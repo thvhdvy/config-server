@@ -27,6 +27,9 @@ dependencies {
     implementation 'org.springframework.cloud:spring-cloud-config-server'
     testImplementation 'org.springframework.boot:spring-boot-starter-actuator-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // Prometheus
+    runtimeOnly 'io.micrometer:micrometer-registry-prometheus'
 }
 
 dependencyManagement {

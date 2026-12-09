@@ -15,6 +15,25 @@ spring:
           search-paths:
             - '{application}'
           clone-on-start: true
+
+management:
+  server:
+    port: 9091
+
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+
+  endpoint:
+    health:
+      show-details: never
+
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+
 logging:
   level:
     root: INFO
